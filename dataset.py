@@ -1,0 +1,85 @@
+"""
+Labeled dataset of phishing/scam messages vs legitimate messages.
+Covers common Indian SMS/email scam patterns: fake KYC, UPI fraud,
+lottery/prize scams, fake job offers, bank alerts, courier scams, etc.
+Label: 1 = phishing/scam, 0 = legitimate
+"""
+
+DATA = [
+    # ---- Phishing / Scam (label = 1) ----
+    ("Dear customer your KYC has expired. Update immediately or your account will be blocked within 24 hours. Click http://bit.ly/kyc-verify-now", 1),
+    ("Congratulations! You have won Rs 25,00,000 in the KBC lottery. To claim your prize send your bank details and Rs 500 processing fee.", 1),
+    ("URGENT: Your SBI account has been suspended due to suspicious activity. Verify now at http://sbi-secure-login.xyz to avoid permanent block", 1),
+    ("Your electricity bill payment is overdue. Power will be disconnected tonight. Pay immediately via this link http://elec-payy.info", 1),
+    ("Dear user, your Amazon account has been locked. Confirm your identity within 12 hours or lose access permanently. Click here now", 1),
+    ("You have been selected for a work from home job paying Rs 5000 per day. Register now and pay Rs 999 registration fee to start.", 1),
+    ("Your parcel is held at customs. Pay Rs 350 customs duty immediately at http://courier-track-pay.com to release your package", 1),
+    ("RBI ALERT: Your account will be frozen due to KYC non-compliance. Update PAN and Aadhaar details urgently at this link", 1),
+    ("Congratulations! Your mobile number won a Flipkart lucky draw of Rs 10 lakh. Share your bank account number to receive the prize.", 1),
+    ("Dear student your scholarship of Rs 50000 is approved. Send processing fee of Rs 1500 to this UPI ID to claim immediately.", 1),
+    ("Your credit card has been blocked for security reasons. Call this number immediately and share your card PIN and OTP to unblock.", 1),
+    ("URGENT ACTION REQUIRED: Suspicious login detected on your account. Verify your password now or account will be permanently deleted.", 1),
+    ("Get a personal loan of Rs 5 lakh approved instantly with zero documents. Just pay a small processing fee upfront to activate.", 1),
+    ("Your Paytm KYC is pending. Complete verification now or your wallet will be blocked permanently. Click link and enter OTP", 1),
+    ("Hi this is HR from a top MNC. You are shortlisted for an interview. Pay Rs 2000 registration fee to confirm your slot today.", 1),
+    ("Dear customer your Netflix subscription payment failed. Update your card details immediately to avoid service interruption http://netflx-billing.info", 1),
+    ("You have an unclaimed refund of Rs 8500 from Income Tax department. Click here and enter your bank details to receive it", 1),
+    ("WARNING: Your WhatsApp will be deactivated in 24 hours unless you verify by clicking this link and entering your OTP now", 1),
+    ("Limited time offer! Invest Rs 5000 today and get guaranteed 300% returns in 7 days. Click now before offer expires", 1),
+    ("Dear sir your ATM card is expiring today. To continue using your card, share your card number, expiry and CVV immediately", 1),
+    ("Final notice: Your electricity connection will be cut off in 3 hours due to unpaid bill. Pay now via link to avoid disconnection", 1),
+    ("Your Aadhaar card is linked to suspicious activity. Verify your identity immediately by clicking this link and sharing OTP", 1),
+    ("Hello, I am a customs officer. Your international parcel containing gifts is held. Pay Rs 4500 clearance fee immediately to release it", 1),
+    ("Dear winner, you have been randomly selected for an iPhone 15 giveaway. Pay Rs 199 shipping fee to claim your free phone now", 1),
+    ("Your bank account will be permanently closed today. Call this number urgently and share your net banking password to prevent closure", 1),
+    ("Act now! Your PF withdrawal of Rs 45000 is stuck. Share your UAN password and OTP to release the amount immediately", 1),
+    ("You've been chosen for a cashback offer of Rs 3000. Click the link, login with your bank credentials to claim instantly", 1),
+    ("Dear user, unusual activity detected on your Google account. Verify immediately or lose access to all your data permanently", 1),
+    ("Your loan EMI is overdue. Pay immediately through this link or legal action will be taken against you within 24 hours", 1),
+    ("Free recharge of Rs 999 waiting for you! Just download this app and enter your mobile banking PIN to claim instantly", 1),
+
+    # ---- Legitimate (label = 0) ----
+    ("Hi, are we still meeting for lunch tomorrow at 1pm? Let me know if the time works for you.", 0),
+    ("Your Swiggy order has been delivered. We hope you enjoy your meal. Rate your experience in the app.", 0),
+    ("Reminder: Your college semester exam timetable has been uploaded to the student portal. Please check and prepare accordingly.", 0),
+    ("Hey, thanks for sending the notes yesterday, really helped me understand the DSA concepts better.", 0),
+    ("Your Ola cab is arriving in 3 minutes. Driver Rajesh, vehicle number MH12AB1234. Please be ready at the pickup point.", 0),
+    ("This is to confirm your appointment with Dr. Sharma on Monday at 10:30 AM at the Pune clinic. Please arrive 10 minutes early.", 0),
+    ("Your electricity bill for this month is Rs 1240, due on the 15th. You can pay through the official MSEB website or app.", 0),
+    ("Hi team, the meeting scheduled for today has been moved to 4 PM. Please update your calendars accordingly.", 0),
+    ("Your order from Amazon has been shipped and will arrive by Thursday. Track it anytime from the Orders section of the app.", 0),
+    ("Congratulations on completing your certification course! Your certificate is now available for download from the platform dashboard.", 0),
+    ("Hey, are you coming to the coding club meetup this Saturday? We're discussing competitive programming strategies.", 0),
+    ("Your salary for this month has been credited to your registered bank account. Please check your passbook for details.", 0),
+    ("Reminder: Library books are due for return by Friday. Please renew online if you need more time.", 0),
+    ("Hi, I reviewed your GitHub repo and left some comments on the pull request. Let me know if you have questions.", 0),
+    ("Your flight PNR XYZ123 is confirmed for 22nd July, departure 6:45 AM from Pune to Delhi. Check in opens 48 hours before.", 0),
+    ("The professor has shared the assignment guidelines on the LMS portal. Submission deadline is next Monday.", 0),
+    ("Thank you for attending the webinar today. The recording and slides have been emailed to all registered participants.", 0),
+    ("Hey, happy birthday! Hope you have a great day, let's catch up over coffee sometime this week.", 0),
+    ("Your monthly bank statement is now available. Log in to net banking to view or download your statement as usual.", 0),
+    ("The internship application portal is now open. Please submit your resume and cover letter before the deadline.", 0),
+    ("Hi, just checking in - did you get a chance to look at the project proposal I sent earlier this week?", 0),
+    ("Your recharge of Rs 299 was successful. Validity extended till next month. Thank you for using our service.", 0),
+    ("Reminder: Your gym membership renewal is due next week. Visit the front desk or renew via the app.", 0),
+    ("Hi, the team standup is at 9:30 AM tomorrow as usual. Please come prepared with your updates.", 0),
+    ("Your food delivery partner has picked up your order and is on the way. Estimated delivery time is 25 minutes.", 0),
+    ("Good morning! Just a reminder that today is the last date to submit the TAE assignment for DSA. Don't forget to upload it.", 0),
+    ("Hey, loved your LinkedIn post about the certification, that's a great achievement, keep it up!", 0),
+    ("Your water bill payment of Rs 320 has been received successfully. Thank you for paying on time.", 0),
+    ("Hi, can you review my code on the linked list assignment? I want to make sure the logic is correct before submitting.", 0),
+    ("Your subscription to the newsletter has been confirmed. You'll receive weekly updates on new articles and tutorials.", 0),
+]
+
+# Simple keyword lexicon used for explainability (highlighting why a message
+# was flagged), independent of the trained model's internal weights.
+SUSPICIOUS_KEYWORDS = [
+    "urgent", "immediately", "click here", "verify now", "account will be blocked",
+    "suspended", "act now", "limited time", "congratulations", "won", "lottery",
+    "prize", "claim", "processing fee", "otp", "cvv", "pin", "kyc", "aadhaar",
+    "pan card", "customs", "clearance fee", "guaranteed returns", "zero documents",
+    "registration fee", "bank details", "net banking password", "unclaimed refund",
+    "final notice", "legal action", "expire", "expiring", "randomly selected",
+    "free", "cashback", "unusual activity", "blocked permanently", "deactivated",
+    "within 24 hours", "call this number", "share your", "login with your",
+]

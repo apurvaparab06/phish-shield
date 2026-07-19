@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishShield - Scam Message Detector</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ PhishShield</h1>
+      <p class="subtitle">Paste a suspicious SMS, email, or WhatsApp message to check if it's a scam</p>
+    </header>
+
+    <form method="POST">
+      <textarea name="message" rows="6" placeholder="Paste the message here...">{{ message_text }}</textarea>
+      <button type="submit">Analyze Message</button>
+    </form>
+
+    {% if result %}
+    <div class="result-card verdict-{{ result.verdict | replace(' ', '-') | lower }}">
+      <div class="score-row">
+        <span class="verdict">{{ result.verdict }}</span>
+        <span class="score">{{ result.score }}% phishing probability</span>
+      </div>
+      <div class="meter">
+        <div class="meter-fill" style="width: {{ result.score }}%;"></div>
+      </div>
+
+      {% if result.flagged_terms %}
+      <div class="details">
+        <h3>Flagged phrases</h3>
+        <ul>
+          {% for term in result.flagged_terms %}
+          <li>{{ term }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if result.urls %}
+      <div class="details">
+        <h3>Links found</h3>
+        <ul>
+          {% for url in result.urls %}
+          <li><code>{{ url }}</code></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if not result.flagged_terms and not result.urls %}
+      <p class="no-flags">No common scam patterns detected, but always stay cautious with unexpected messages.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <footer>
+      <p>Built to raise awareness about common SMS/email scams targeting Indian users. Not a substitute for official bank/govt verification.</p>
+    </footer>
+  </div>
+</body>
+</html>
